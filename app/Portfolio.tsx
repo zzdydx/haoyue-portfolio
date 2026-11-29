@@ -74,12 +74,18 @@ const projectCoverBackground = (project: WorkProject) => ({
   "图标 / 动效设计": "#f1f1f1",
   "3D 建模作品": "#161616",
 }[project.title] ?? "transparent");
-const introCovers = galleryProjects.map(projectCover);
-const marqueeProjects = workProjects.map((project) => ({
-  title: project.title,
-  image: projectCover(project),
-  background: projectCoverBackground(project),
-}));
+const marqueeProjects = [
+  { title: "Good Cases", file: "good-cases", background: "#e0fa36" },
+  { title: "Bluebird travel", file: "bluebird", background: "#1085ff" },
+  { title: "宝马南京实习项目 - 反向工程", file: "bmw", background: "#999d9b" },
+  { title: "Edu Portal", file: "edu-portal", background: "#000000" },
+  { title: "图标 / 动效设计", file: "icons", background: "#ffffff" },
+  { title: "图标 / 动效设计", file: "motion", background: "#ffffff" },
+  { title: "插画作品", file: "illustration-blue", background: "#60dcf2" },
+  { title: "插画作品", file: "illustration-color", background: "#ffffff" },
+  { title: "3D 建模作品", file: "bookshop", background: "#79a82e" },
+].map((project) => ({ ...project, image: `/works/intro-covers/${project.file}.webp` }));
+const introCovers = marqueeProjects.map((project) => project.image);
 const directDetailCategories = new Set([1, 2, 4, 5]);
 const categoryProject = (index: number) => workProjects.find((item) => item.categoryIndex === index) ?? workProjects[0];
 const categoryPreviewImages = (index: number) => categoryPreviewGroups[index] ?? [];
@@ -174,7 +180,7 @@ function OpeningSequence() {
   }, []);
   if (phase === 'hidden') return null;
   return <div className={`opening-sequence opening-phase-${phase}`} aria-hidden="true">
-    <div className="opening-stack">{galleryProjects.map((project, index) => <div className="opening-cover" key={`${project.title}-${index}`} style={{ '--cover-index': index, '--cover-offset': index - (introCovers.length - 1) / 2, '--cover-bg': projectCoverBackground(project), opacity: phase === 'cycle' && index !== active ? 0 : 1 } as CSSProperties}><ResponsiveImage src={assetPath(introCovers[index])} alt="" /></div>)}</div>
+    <div className="opening-stack">{marqueeProjects.map((project, index) => <div className="opening-cover" key={project.image} style={{ '--cover-index': index, '--cover-offset': index - (introCovers.length - 1) / 2, '--cover-bg': project.background, opacity: phase === 'cycle' && index !== active ? 0 : 1 } as CSSProperties}><ResponsiveImage src={assetPath(project.image)} alt="" /></div>)}</div>
   </div>;
 }
 
@@ -1319,10 +1325,10 @@ function HomeView({ openProject }: { openProject: (projectTitle: string) => void
                 const entryY = -18 + (startY + 18) * entryProgress;
                 const imageY = journey.travel >= 2.85 ? 89 - (89 - startY) * .45 * Math.sin(Math.PI * exitProgress) + 125 * exitProgress * exitProgress : entryY + (89 - entryY) * arcTravel;
                 const imageScale = 1 + .3 * (1 - Math.max(0, Math.min(1, (imageY + 18) / 107)));
-                return <button type="button" className="works-marquee-tile" key={project.title} aria-label={`查看${project.title}`} onClick={() => openProject(project.title)} style={{ "--arc-x": `${(index + .5) * 100 / marqueeProjects.length}%`, "--arc-y": `${imageY}%`, "--arc-scale": imageScale, "--cover-bg": project.background } as CSSProperties}>
+                return <button type="button" className="works-marquee-tile" key={project.image} aria-label={`查看${project.title}`} onClick={() => openProject(project.title)} style={{ "--arc-x": `${(index + .5) * 100 / marqueeProjects.length}%`, "--arc-y": `${imageY}%`, "--arc-scale": imageScale, "--cover-bg": project.background } as CSSProperties}>
                 <ResponsiveImage src={assetPath(project.image)} alt="" loading="lazy" decoding="async" />
               </button>; })}
-          </div> : <div className="works-ticker"><div className="works-ticker-track">{[0, 1].map((copy) => <div className="works-ticker-group" key={copy}>{marqueeProjects.map((project) => <button type="button" className="works-ticker-tile" key={project.title} aria-label={`查看${project.title}`} tabIndex={copy === 0 ? 0 : -1} onClick={() => openProject(project.title)}><ResponsiveImage src={assetPath(project.image)} alt="" decoding="async" /></button>)}</div>)}</div></div>}
+          </div> : <div className="works-ticker"><div className="works-ticker-track">{[0, 1].map((copy) => <div className="works-ticker-group" key={copy}>{marqueeProjects.map((project) => <button type="button" className="works-ticker-tile" key={project.image} aria-label={`查看${project.title}`} tabIndex={copy === 0 ? 0 : -1} onClick={() => openProject(project.title)}><ResponsiveImage src={assetPath(project.image)} alt="" decoding="async" /></button>)}</div>)}</div></div>}
         </div>}
       </div>
     </section>
