@@ -1413,7 +1413,7 @@ function WorkGallery({ openProject }: { openProject: (title: string) => void }) 
           }} onPointerLeave={(event) => { event.currentTarget.style.setProperty("--tilt-y", "0deg"); event.currentTarget.style.setProperty("--tilt-x", "0deg"); }}>
             <LensImage src={image} labels={[project.year, categories[project.categoryIndex], ...platforms]} background={projectCoverBackground(project)} disableDeformation={isCutout} animation={isMotionCover ? "/works/motion/motion08-cover.json" : undefined} stickers={stickerIds?.map((id) => `/works/cover-stickers/sticker-${id}${id === 3 || id === 4 ? "-transparent" : ""}.webp`)} model={isModelCover} />
             <span className="journey-work-copy"><strong>{project.featuredTitle ?? project.title}</strong><span>{project.featuredDescription ?? project.detailIntro?.[0] ?? project.tags}</span></span>
-            <span className="gallery-enter" aria-hidden="true">↗</span>
+            <span className="gallery-enter" aria-hidden="true">{"\u2197\uFE0E"}</span>
             <span className="journey-work-cursor" aria-hidden="true"><span>进入</span><span>↘</span></span>
           </button>
         </article>;

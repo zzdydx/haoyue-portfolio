@@ -415,10 +415,11 @@ button { color:inherit; font:inherit; }
   .journey-work-copy small { font-size:8px; }
   .journey-work-copy>span { font-size:10px; }
   .gallery-background { display:none; }
-  .gallery-grid { grid-template-columns:minmax(0,1fr); gap:56px; padding:64px 20px 100px; }
-  .gallery-item:nth-child(even) { padding-top:0; margin-left:14%; }
-  .gallery-item-model:nth-child(even) { margin-left:0; }
-  .gallery-item-model { transform:translateY(-7vh); }
+  .gallery-grid { grid-template-columns:minmax(0,1fr); row-gap:64px; padding:64px 20px 100px; }
+  .gallery-item:nth-child(even) { padding-top:0; margin-left:0; }
+  .gallery-item.is-active-category,.gallery-item-model { transform:none; }
+  .gallery-item-motion { min-height:0; margin-top:0; margin-bottom:0; }
+  .gallery-item-illustration { margin-top:0; }
   .gallery-item .journey-work-card { width:100%; min-width:0; }
   .gallery-item .journey-work-copy strong { font-size:19px; }
   .gallery-item .journey-work-copy>span { font-size:13px; }
