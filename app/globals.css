@@ -421,6 +421,7 @@ button { color:inherit; font:inherit; }
   .gallery-item-motion { min-height:0; margin-top:0; margin-bottom:0; }
   .gallery-item-illustration { margin-top:0; }
   .gallery-item .journey-work-card { width:100%; min-width:0; }
+  .gallery-item .journey-work-image { width:100%; margin-left:0; aspect-ratio:4 / 3; }
   .gallery-item .journey-work-copy strong { font-size:19px; }
   .gallery-item .journey-work-copy>span { font-size:13px; }
   .works-marquee-tile,.works-ticker-tile { width:min(60px, 17vw); height:auto; aspect-ratio:1; }
@@ -521,9 +522,11 @@ button { color:inherit; font:inherit; }
   .header-section { width:calc((100% - 24px) * .4); }
   .header-section-works { width:calc((100% - 24px) * .6); }
   .site-header button { height:38px; }
-  .about-journey-sticky { top:52px; height:calc(100svh - 52px); }
+  .about-journey { height:auto; }
+  .about-journey-sticky { position:relative; top:auto; height:auto; overflow:visible; padding:1px 0 48px; }
   .about-journey-heading { margin:14px 18px; font-size:32px; }
-  .about-journey-panel,.about-journey-panel.experience-panel,.about-journey-panel.skills-panel,.about-journey-panel.profile-panel { position:absolute; top:70px; left:0; width:100%; height:calc(100% - 70px); max-width:none; max-height:none; padding:62px 22px 24px 34px; overflow:auto; transform:var(--about-transform,none) !important; transition:none; }
+  .about-journey-panel,.about-journey-panel.experience-panel,.about-journey-panel.skills-panel,.about-journey-panel.profile-panel { position:sticky; top:52px; left:auto; width:100%; height:auto; max-width:none; max-height:none; margin:0 0 16px; padding:62px 22px 24px 34px; overflow:visible; transform:none !important; transition:none; }
+  .about-journey-panel.skills-panel ol { display:block; flex:none; }
   .about-journey-panel .skills-panel li { white-space:normal; }
 }
 
